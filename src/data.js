@@ -13,4 +13,4 @@ export const initialProducts = [
  ['LM-011','Patín retráctil de puerta','Puertas','Línea técnica',6,'patin','Conjunto mecánico para acoplamiento de puertas.','Acero · montaje ajustable'],
  ['LM-012','Indicador de piso digital','Cabina','Compatible universal',2,'display','Indicador visual de posición para panel de cabina.','Pantalla LED · 24 V DC']
 ].map(([sku,name,category,brand,stock,art,description,spec])=>({sku,name,category,brand,stock,art,description,spec}));
-export const DEFAULT_PHONE = ''; // Número comercial con código de país, sin +, p. ej. 569XXXXXXXX (reemplazar con número real).
+export const DEFAULT_PHONE = '56934222404'; // Número comercial con código de país, sin +, p. ej. 569XXXXXXXX (reemplazar con número real).
