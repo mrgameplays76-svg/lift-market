@@ -1,5 +1,6 @@
 import React from 'react';
-const PROJECT='https://wpkivweuvkeuaryrxnfu.supabase.co';
+import {PUBLIC_KEY,PROJECT_URL} from './publicConfig.js';
+const PROJECT=PROJECT_URL;
 const keyName='liftmarket-public-api-key';
 const isPublic=key=>{if(key.startsWith('sb_publishable_'))return true;try{return JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}};
 export async function requestCloud(key,path,options={},token=''){
@@ -16,7 +17,7 @@ export async function writeWorkspace(session,revision,payload){
  if(!Array.isArray(rows)||rows.length!==1){const e=new Error('El respaldo cambió en otro dispositivo. Descarga una copia y recarga los datos antes de continuar.');e.conflict=true;throw e;}return rows[0].revision;
 }
 export function AdminLogin({onLogin}){
- const [key,setKey]=React.useState(()=>{try{return localStorage.getItem(keyName)||''}catch{return ''}}),[email,setEmail]=React.useState(''),[password,setPassword]=React.useState(''),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
+ const [key,setKey]=React.useState(()=>{try{return PUBLIC_KEY||localStorage.getItem(keyName)||''}catch{return ''}}),[email,setEmail]=React.useState(''),[password,setPassword]=React.useState(''),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
  const submit=async e=>{e.preventDefault();setBusy(true);setError('');try{await onLogin(key.trim(),email.trim(),password);try{localStorage.setItem(keyName,key.trim())}catch{}setPassword('');}catch(e){setError(e.message||'No se pudo iniciar sesión.')}finally{setBusy(false)}};
  return <main className="container main"><section className="admin-panel admin-login"><span className="eyebrow">ACCESO ADMINISTRATIVO</span><h1>Tu espacio de trabajo</h1><p className="muted">Inicia sesión con el usuario que creaste en Supabase. El catálogo público no tiene acceso a los documentos privados.</p><form className="direct-grid" onSubmit={submit}><label className="direct-wide">Proyecto Supabase<input readOnly value={PROJECT}/></label><label className="direct-wide">Clave pública de API<input required value={key} onChange={e=>setKey(e.target.value)} placeholder="sb_publishable_..."/></label><label>Correo del administrador<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="username"/></label><label>Contraseña<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password"/></label><button className="btn primary" disabled={busy}>{busy?'Conectando…':'Iniciar sesión'}</button></form>{error&&<p role="alert" className="mini-notice">{error}</p>}<p className="muted">La contraseña y el token no se almacenan en el navegador. La clave pública queda guardada para próximos accesos.</p></section></main>;
 }
