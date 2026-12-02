@@ -1,0 +1,2 @@
+export function activeSection(sections,offset=100,atBottom=false){if(!sections.length)return 'catalog';if(atBottom)return sections[sections.length-1].name;let selected='catalog';for(const s of sections)if(s.top<=offset)selected=s.name;return selected;}
+export function nextSection(sections,direction,offset=100){if(direction==='down')return sections.find(s=>s.top>offset+10)?.id||null;return [...sections].reverse().find(s=>s.top<offset-10)?.id||null;}

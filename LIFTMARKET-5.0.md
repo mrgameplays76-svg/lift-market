@@ -1,0 +1,3 @@
+# Lift Market 5.0 — modo privado
+
+Navegación por secciones con indicador activo y ascensor animado. ERP separado del catálogo, menú agrupado, compras con recepción completa, finanzas simuladas, importación CSV, alertas y reportes. Se conserva el respaldo v4 y se agrega `business` al guardar. No se requiere SQL nuevo si se ejecutó private_v40.sql. No se migran aún las tablas ni se habilita lanzamiento. El costo de recepción es último costo, no promedio. No hay pagos reales. La importación acepta CSV UTF-8 (incluido Excel exportado como CSV), no XLSX. Las alertas se calculan con la página abierta. Las compras no tienen recepciones parciales.
