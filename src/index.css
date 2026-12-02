@@ -26,3 +26,6 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lift-door,.lift-controls button,.lift-float button,.nav button{transition:none!important}.product-card{animation:none!important}}
 
 .workspace-content .biz-form .btn.primary{justify-self:start}.erp-header .logo{flex-shrink:0}.workspace-content .biz-card details{margin:10px 0}.workspace-content .biz-card summary{cursor:pointer}.workspace-content .biz-form input,.workspace-content .biz-form textarea{width:100%}
+
+/* 5.0.1: keep the navigation mounted and independently scrollable. */
+.admin-page{overflow-anchor:none}.workspace-v5{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent;scrollbar-gutter:stable}.workspace-v5::-webkit-scrollbar{width:6px;height:6px}.workspace-v5::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}.workspace-content{min-height:calc(100dvh - 120px)}@media(max-width:900px){.workspace-v5{scrollbar-gutter:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto}.workspace-content{min-height:60vh}}
